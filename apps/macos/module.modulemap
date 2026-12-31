@@ -1,0 +1,4 @@
+module RippleEngine {
+    header "../../engine/include/ripple.h"
+    export *
+}
