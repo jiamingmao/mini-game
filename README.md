@@ -25,5 +25,9 @@
 - `make test` 编译 Web 版，运行 Rust 和 Wasm 适配层测试。
 - `make test-macos` 在 6×6、8×8、10×10 各 100 张棋盘上依次点击每个格子，逐次对照 JavaScript 与 Swift 收到的格子、颜色和波次。
 - `make test-e2e` 构建 Web 版并运行 [Playwright 端到端测试](tests/e2e/board.spec.mjs)。浏览器离线打开 `target/Ripple.html`，逐波检查 Canvas 上的变化，并验证鼠标、键盘、模拟触屏、换盘和尺寸切换。失败时截图和追踪文件保存在 `target/e2e/`。
+- `make test-e2e-macos` 构建并单独启动 `target/Ripple.app`，运行 [macOS 原生端到端测试](tests/macos/RippleE2E.swift)。测试通过辅助功能接口操作 SwiftUI 控件，对照每颗球的标签和窗口画面检查颜色，覆盖四向传播、重复与连续点击、帮助弹窗、音效开关、换盘和三种尺寸。
+- `make test-e2e-all` 运行 Web 和 macOS 两套端到端测试。
 
-E2E 测试首次运行会在 `tests/e2e/` 安装依赖。默认优先使用 macOS 上的 Google Chrome。没有安装 Chrome 时，先执行 `(cd tests/e2e && npm ci && npx playwright install chromium)`，再运行 `make test-e2e`。
+Web E2E 测试首次运行会在 `tests/e2e/` 安装依赖。默认优先使用 macOS 上的 Google Chrome。没有安装 Chrome 时，先执行 `(cd tests/e2e && npm ci && npx playwright install chromium)`，再运行 `make test-e2e`。
+
+原生 E2E 测试需要 macOS 14 或更高版本、已登录的图形桌面，以及运行终端的辅助功能和屏幕录制权限。测试只截取本次启动的 Ripple 窗口，失败时将截图保存到 `target/RippleE2E-failure.png`。测试完成后关闭该实例。
